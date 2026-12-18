@@ -1,0 +1,13 @@
+@use 'colors' as c;
+@mixin row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+@mixin panel {
+  background: white;
+  border: 1px solid c.$line;
+  border-radius: 18px;
+  padding: 22px;
+}
