@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="ka">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ფურცელი • მაღაზია</title>
+    <link rel="stylesheet" href="/src/styles/index.scss" />
+  </head>
+  <body id="top">
+    <header class="topbar">
+      <a class="brand" href="#top"><span class="brand-mark">ფ</span>ფურცელი</a>
+      <nav>
+        <a href="#catalog">კატალოგი</a><a href="#info">მიტანა</a
+        ><button id="saved" aria-pressed="false">♡ რჩეულები</button
+        ><a class="pill" href="#basket"
+          ><svg
+            width="18"
+            height="20"
+            viewBox="0 0 20 22"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.7"
+            aria-hidden="true"
+          >
+            <path d="M3 7H17L19 20H1ZM6 9V5a4 4 0 0 1 8 0v4" />
+          </svg>
+          კალათა <span id="count">0</span></a
+        >
+      </nav>
+    </header>
+    <main>
+      <section class="banner">
+        <div>
+          <small>ონლაინ მაღაზია</small>
+          <h1>შენი არჩევანი</h1>
+          <p>ტანსაცმელი, სამკაულები და ტექნიკა ერთ სივრცეში.</p>
+          <a class="explore" href="#catalog">დაათვალიერე პროდუქტები ↓</a>
+        </div>
+        <img src="/store.svg" alt="" />
+      </section>
+      <div class="layout">
+        <section id="catalog">
+          <div class="row">
+            <h2 id="heading">კატალოგი</h2>
+            <small id="found"></small>
+          </div>
+          <div class="filters">
+            <input
+              id="search"
+              aria-label="ძებნა"
+              type="search"
+              placeholder="მოძებნე პროდუქტი"
+            /><select id="category" aria-label="კატეგორია">
+              <option value="">ყველა კატეგორია</option></select
+            ><select id="sort" aria-label="დალაგება">
+              <option value="default">დალაგება</option>
+              <option value="low">ჯერ იაფი</option>
+              <option value="high">ჯერ ძვირი</option>
+            </select>
+          </div>
+          <p id="source" role="status"></p>
+          <div id="products" class="grid">იტვირთება…</div>
+        </section>
+        <aside id="basket">
+          <h2>ჩემი კალათა</h2>
+          <div id="lines"></div>
+          <label for="delivery">მიღების მეთოდი</label
+          ><select id="delivery">
+            <option value="pickup">ადგილზე გატანა</option>
+            <option value="courier">კურიერი</option>
+          </select>
+          <p class="muted">კურიერი 5 $ · 50 $-დან უფასოა</p>
+          <div class="row">პროდუქტები <span id="subtotal">0 $</span></div>
+          <div class="row">მიტანა <span id="fee">0 $</span></div>
+          <div class="row total">სულ <b id="total">0 $</b></div>
+          <button id="checkout" disabled>შეკვეთის ნახვა</button>
+          <p class="muted">საცდელი შეკვეთა · გადახდის გარეშე</p>
+          <div role="status" id="notice"></div>
+        </aside>
+      </div>
+    </main>
+    <footer id="info">
+      <div>
+        <h2>მიღება და მიტანა</h2>
+        <p>შეკვეთა საცდელია. გადახდა და რეალური მიწოდება არ ხდება.</p>
+      </div>
+      <div>
+        <b>ადგილზე გატანა</b>
+        <p>უფასოა ნებისმიერი რაოდენობის პროდუქტზე.</p>
+      </div>
+      <div>
+        <b>კურიერით მიტანა</b>
+        <p>5 $ · 50 $-დან უფასოა.</p>
+      </div>
+      <a href="#top">ზემოთ ↑</a>
+    </footer>
+    <dialog id="confirm">
+      <form method="dialog">
+        <h2>შეკვეთის შეჯამება</h2>
+        <div id="summary"></div>
+        <p>ეს სიმულაციაა. დადასტურებისას კალათა გასუფთავდება.</p>
+        <div class="row">
+          <button class="secondary" value="back">უკან</button
+          ><button value="yes">დადასტურება</button>
+        </div>
+      </form>
+    </dialog>
+    <script type="module" src="/src/index.ts"></script>
+  </body>
+</html>

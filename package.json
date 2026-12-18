@@ -1,0 +1,55 @@
+{
+  "name": "page-bookshop",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "dev": "vite --host 127.0.0.1 --port 5186 --open",
+    "start": "npm run dev",
+    "build": "npm run type-check && vite build",
+    "preview": "vite preview --host 127.0.0.1",
+    "type-check": "tsc --noEmit",
+    "type-check:watch": "tsc --noEmit --watch",
+    "build:watch": "vite build --watch",
+    "lint": "eslint src",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test": "jest --runInBand",
+    "test:watch": "jest --watchAll",
+    "test:coverage": "jest --runInBand --coverage",
+    "check": "npm run type-check && npm run lint && npm run format:check && npm test && npm run build",
+    "prepare": "husky"
+  },
+  "devDependencies": {
+    "@eslint/js": "9.39.1",
+    "@types/jest": "30.0.0",
+    "@types/node": "22.19.1",
+    "chalk": "5.6.2",
+    "eslint": "9.39.1",
+    "globals": "16.5.0",
+    "husky": "9.1.7",
+    "jest": "30.5.2",
+    "jest-environment-jsdom": "30.5.2",
+    "lint-staged": "16.2.7",
+    "prettier": "3.7.4",
+    "sass": "^1.89.2",
+    "ts-jest": "29.4.15",
+    "typescript": "5.9.3",
+    "typescript-eslint": "8.75.0",
+    "vite": "7.3.8"
+  },
+  "overrides": {
+    "glob@>=9.0.0": "15.0.3",
+    "minimatch@>=7.0.0": "11.0.12"
+  },
+  "lint-staged": {
+    "*.ts": [
+      "eslint --fix",
+      "prettier --write"
+    ],
+    "*.{json,css,scss,html,md,mjs,cjs}": "prettier --write"
+  }
+}
