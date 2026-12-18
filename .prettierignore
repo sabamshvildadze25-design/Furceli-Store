@@ -3,5 +3,3 @@ dist
 coverage
 package-lock.json
 .husky
-
-DEMO.html
